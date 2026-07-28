@@ -33,7 +33,13 @@ const HomePage = () => {
     const loadProducts = async () => {
       setLoading(true);
       try {
-        const data = await fetchProducts({ page, limit: 8, category, search: debouncedSearch, sort });
+        const data = await fetchProducts({
+          page,
+          limit: 8,
+          category,
+          search: debouncedSearch,
+          sort,
+        });
         setProducts(data.products);
         setTotalPages(data.totalPages);
       } finally {
@@ -44,7 +50,10 @@ const HomePage = () => {
     loadProducts();
   }, [page, category, debouncedSearch, sort]);
 
-  const filteredProducts = useMemo(() => products.filter((product) => product.price <= maxPrice), [products, maxPrice]);
+  const filteredProducts = useMemo(
+    () => products.filter((product) => product.price <= maxPrice),
+    [products, maxPrice],
+  );
   const featured = useMemo(() => filteredProducts[0], [filteredProducts]);
 
   return (
@@ -63,22 +72,64 @@ const HomePage = () => {
           />
           <motion.div
             className="home-orb home-orb-two"
-            animate={{ y: [18, -14, 18], x: [10, -20, 10], rotate: [6, -10, 6] }}
+            animate={{
+              y: [18, -14, 18],
+              x: [10, -20, 10],
+              rotate: [6, -10, 6],
+            }}
             transition={{ duration: 12, repeat: Infinity, ease: 'easeInOut' }}
           />
         </div>
 
         <div className="relative grid gap-8 lg:grid-cols-[1.2fr_0.8fr] lg:items-center">
           <div>
-            <motion.p initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.1 }} className="mb-3 inline-flex rounded-full border border-cyan-400/30 bg-cyan-400/10 px-3 py-1 text-sm text-cyan-200">New season arrivals</motion.p>
-            <motion.h1 initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 }} className="text-4xl font-semibold sm:text-5xl">Elevated essentials for modern living.</motion.h1>
-            <motion.p initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="mt-4 max-w-2xl text-lg text-slate-300">Browse premium products, shop effortlessly, and track your favorites in one polished experience.</motion.p>
+            <motion.p
+              initial={{ opacity: 0, x: -10 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ delay: 0.1 }}
+              className="mb-3 inline-flex rounded-full border border-cyan-400/30 bg-cyan-400/10 px-3 py-1 text-sm text-cyan-200"
+            >
+              New season arrivals
+            </motion.p>
+            <motion.h1
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.15 }}
+              className="text-4xl font-semibold sm:text-5xl"
+            >
+              Elevated essentials for modern living.
+            </motion.h1>
+            <motion.p
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.2 }}
+              className="mt-4 max-w-2xl text-lg text-slate-300"
+            >
+              Browse premium products, shop effortlessly, and track your
+              favorites in one polished experience.
+            </motion.p>
             <div className="mt-6 flex flex-wrap gap-3">
-              <motion.div whileHover={{ scale: 1.03, y: -2 }} whileTap={{ scale: 0.97 }}>
-                <Link to="/dashboard" className="inline-flex rounded-full bg-cyan-400 px-5 py-3 text-sm font-medium text-slate-950">View dashboard</Link>
+              <motion.div
+                whileHover={{ scale: 1.03, y: -2 }}
+                whileTap={{ scale: 0.97 }}
+              >
+                <Link
+                  to="/dashboard"
+                  className="inline-flex rounded-full bg-cyan-400 px-5 py-3 text-sm font-medium text-slate-950"
+                >
+                  View dashboard
+                </Link>
               </motion.div>
-              <motion.div whileHover={{ scale: 1.03, y: -2 }} whileTap={{ scale: 0.97 }}>
-                <Link to="/cart" className="inline-flex rounded-full border border-white/10 px-5 py-3 text-sm font-medium text-slate-100">Go to cart</Link>
+              <motion.div
+                whileHover={{ scale: 1.03, y: -2 }}
+                whileTap={{ scale: 0.97 }}
+              >
+                <Link
+                  to="/cart"
+                  className="inline-flex rounded-full border border-white/10 px-5 py-3 text-sm font-medium text-slate-100"
+                >
+                  Go to cart
+                </Link>
               </motion.div>
             </div>
           </div>
@@ -91,13 +142,21 @@ const HomePage = () => {
           >
             {featured ? (
               <>
-                <img src={featured.image} alt={featured.title} className="h-64 w-full rounded-2xl object-cover" />
+                <img
+                  src={featured.image}
+                  alt={featured.title}
+                  className="h-64 w-full rounded-2xl object-cover"
+                />
                 <div className="mt-4 flex items-center justify-between">
                   <div>
                     <h2 className="text-xl font-semibold">{featured.title}</h2>
-                    <p className="text-sm text-slate-400">{featured.category}</p>
+                    <p className="text-sm text-slate-400">
+                      {featured.category}
+                    </p>
                   </div>
-                  <div className="rounded-full bg-emerald-400/10 px-3 py-1 text-sm text-emerald-300">${featured.price}</div>
+                  <div className="rounded-full bg-emerald-400/10 px-3 py-1 text-sm text-emerald-300">
+                    ${featured.price}
+                  </div>
                 </div>
               </>
             ) : null}
@@ -105,39 +164,104 @@ const HomePage = () => {
         </div>
       </motion.section>
 
-      <motion.section initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.15 }} className="rounded-[2rem] border border-white/10 bg-slate-900/70 p-4 shadow-xl shadow-slate-950/40">
+      <motion.section
+        initial={{ opacity: 0, y: 18 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5, delay: 0.15 }}
+        className="rounded-[2rem] border border-white/10 bg-slate-900/70 p-4 shadow-xl shadow-slate-950/40"
+      >
         <div className="mb-4 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div>
             <h2 className="text-2xl font-semibold">Curated products</h2>
-            <p className="text-sm text-slate-400">Flexible filters, live search, and fast pagination.</p>
+            <p className="text-sm text-slate-400">
+              Flexible filters, live search, and fast pagination.
+            </p>
           </div>
           <div className="flex flex-col gap-3 lg:flex-row">
-            <motion.input whileFocus={{ scale: 1.01 }} value={search} onChange={(event) => { setSearch(event.target.value); setPage(1); }} placeholder="Search name or description" className="rounded-full border border-white/10 bg-slate-800 px-4 py-2 text-sm outline-none" />
-            <motion.select whileFocus={{ scale: 1.01 }} value={category} onChange={(event) => { setCategory(event.target.value); setPage(1); }} className="rounded-full border border-white/10 bg-slate-800 px-4 py-2 text-sm outline-none">
+            <motion.input
+              whileFocus={{ scale: 1.01 }}
+              value={search}
+              onChange={(event) => {
+                setSearch(event.target.value);
+                setPage(1);
+              }}
+              placeholder="Search name or description"
+              className="rounded-full border border-white/10 bg-slate-800 px-4 py-2 text-sm outline-none"
+            />
+            <motion.select
+              whileFocus={{ scale: 1.01 }}
+              value={category}
+              onChange={(event) => {
+                setCategory(event.target.value);
+                setPage(1);
+              }}
+              className="rounded-full border border-white/10 bg-slate-800 px-4 py-2 text-sm outline-none"
+            >
               <option value="">All categories</option>
-              {categories.map((item) => <option key={item} value={item}>{item}</option>)}
+              {categories.map((item) => (
+                <option key={item} value={item}>
+                  {item}
+                </option>
+              ))}
             </motion.select>
-            <motion.select whileFocus={{ scale: 1.01 }} value={sort} onChange={(event) => { setSort(event.target.value); setPage(1); }} className="rounded-full border border-white/10 bg-slate-800 px-4 py-2 text-sm outline-none">
+            <motion.select
+              whileFocus={{ scale: 1.01 }}
+              value={sort}
+              onChange={(event) => {
+                setSort(event.target.value);
+                setPage(1);
+              }}
+              className="rounded-full border border-white/10 bg-slate-800 px-4 py-2 text-sm outline-none"
+            >
               <option value="newest">Newest</option>
               <option value="price">Price: Low to High</option>
               <option value="price-desc">Price: High to Low</option>
               <option value="rating">Rating</option>
             </motion.select>
-            <motion.label whileHover={{ y: -2, scale: 1.01 }} className="flex items-center gap-2 rounded-full border border-white/10 bg-slate-800 px-4 py-2 text-sm">
+            <motion.label
+              whileHover={{ y: -2, scale: 1.01 }}
+              className="flex items-center gap-2 rounded-full border border-white/10 bg-slate-800 px-4 py-2 text-sm"
+            >
               <span>Max ${maxPrice}</span>
-              <input type="range" min="50" max="600" step="50" value={maxPrice} onChange={(event) => setMaxPrice(Number(event.target.value))} className="accent-cyan-400" />
+              <input
+                type="range"
+                min="50"
+                max="600"
+                step="50"
+                value={maxPrice}
+                onChange={(event) => setMaxPrice(Number(event.target.value))}
+                className="accent-cyan-400"
+              />
             </motion.label>
           </div>
         </div>
 
         {loading ? (
           <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
-            {Array.from({ length: 4 }).map((_, index) => <motion.div key={index} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: index * 0.08 }} className="h-80 animate-pulse rounded-[1.5rem] bg-slate-800" />)}
+            {Array.from({ length: 4 }).map((_, index) => (
+              <motion.div
+                key={index}
+                initial={{ opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: index * 0.08 }}
+                className="h-80 animate-pulse rounded-[1.5rem] bg-slate-800"
+              />
+            ))}
           </div>
         ) : filteredProducts.length === 0 ? (
-          <div className="rounded-[1.5rem] border border-dashed border-white/10 p-10 text-center text-slate-400">No products match your filters yet.</div>
+          <div className="rounded-[1.5rem] border border-dashed border-white/10 p-10 text-center text-slate-400">
+            No products match your filters yet.
+          </div>
         ) : (
-          <motion.div variants={{ hidden: { opacity: 0 }, visible: { opacity: 1, transition: { staggerChildren: 0.08 } } }} initial="hidden" animate="visible" className="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
+          <motion.div
+            variants={{
+              hidden: { opacity: 0 },
+              visible: { opacity: 1, transition: { staggerChildren: 0.08 } },
+            }}
+            initial="hidden"
+            animate="visible"
+            className="grid gap-6 md:grid-cols-2 xl:grid-cols-4"
+          >
             {filteredProducts.map((product) => (
               <motion.article
                 key={product._id}
@@ -147,23 +271,47 @@ const HomePage = () => {
                 transition={{ type: 'spring', stiffness: 180, damping: 20 }}
                 className="home-card group overflow-hidden rounded-[1.5rem] border border-white/10 bg-slate-800/70 shadow-lg shadow-slate-950/30"
               >
-                <img src={product.image} alt={product.title} className="h-48 w-full object-cover transition duration-500 group-hover:scale-110" />
+                <img
+                  src={product.image}
+                  alt={product.title}
+                  className="h-48 w-full object-cover transition duration-500 group-hover:scale-110"
+                />
                 <div className="p-4">
                   <div className="mb-2 flex items-center justify-between text-sm text-slate-400">
                     <span>{product.category}</span>
-                    <span className="flex items-center gap-1 text-amber-300"><FiStar /> {product.rating}</span>
+                    <span className="flex items-center gap-1 text-amber-300">
+                      <FiStar /> {product.rating}
+                    </span>
                   </div>
                   <h3 className="text-lg font-semibold">{product.title}</h3>
-                  <p className="mt-2 line-clamp-2 h-12 text-sm text-slate-400">{product.description}</p>
+                  <p className="mt-2 line-clamp-2 h-12 text-sm text-slate-400">
+                    {product.description}
+                  </p>
                   <div className="mt-4 flex items-center justify-between">
                     <div>
                       <p className="text-xl font-semibold">${product.price}</p>
-                      <p className="text-sm text-slate-400">{product.stock > 0 ? `${product.stock} in stock` : 'Out of stock'}</p>
+                      <p className="text-sm text-slate-400">
+                        {product.stock > 0
+                          ? `${product.stock} in stock`
+                          : 'Out of stock'}
+                      </p>
                     </div>
-                    <motion.button whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.96 }} onClick={() => addToCart(product)} className="rounded-full bg-cyan-400 px-4 py-2 text-sm font-semibold text-slate-950">Add</motion.button>
+                    <motion.button
+                      whileHover={{ scale: 1.04 }}
+                      whileTap={{ scale: 0.96 }}
+                      onClick={() => addToCart(product)}
+                      className="rounded-full bg-cyan-400 px-4 py-2 text-sm font-semibold text-slate-950"
+                    >
+                      Add
+                    </motion.button>
                   </div>
                   <motion.div whileHover={{ x: 4 }}>
-                    <Link to={`/products/${product._id}`} className="mt-3 inline-flex text-sm text-cyan-300">View details</Link>
+                    <Link
+                      to={`/products/${product._id}`}
+                      className="mt-3 inline-flex text-sm text-cyan-300"
+                    >
+                      View details
+                    </Link>
                   </motion.div>
                 </div>
               </motion.article>
@@ -172,9 +320,27 @@ const HomePage = () => {
         )}
 
         <div className="mt-6 flex items-center justify-between gap-3">
-          <motion.button whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }} disabled={page === 1} onClick={() => setPage((current) => Math.max(1, current - 1))} className="rounded-full border border-white/10 px-4 py-2 text-sm disabled:opacity-50">Previous</motion.button>
-          <span className="text-sm text-slate-400">Page {page} of {totalPages}</span>
-          <motion.button whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }} disabled={page >= totalPages} onClick={() => setPage((current) => current + 1)} className="rounded-full border border-white/10 px-4 py-2 text-sm disabled:opacity-50">Next</motion.button>
+          <motion.button
+            whileHover={{ scale: 1.03 }}
+            whileTap={{ scale: 0.97 }}
+            disabled={page === 1}
+            onClick={() => setPage((current) => Math.max(1, current - 1))}
+            className="rounded-full border border-white/10 px-4 py-2 text-sm disabled:opacity-50"
+          >
+            Previous
+          </motion.button>
+          <span className="text-sm text-slate-400">
+            Page {page} of {totalPages}
+          </span>
+          <motion.button
+            whileHover={{ scale: 1.03 }}
+            whileTap={{ scale: 0.97 }}
+            disabled={page >= totalPages}
+            onClick={() => setPage((current) => current + 1)}
+            className="rounded-full border border-white/10 px-4 py-2 text-sm disabled:opacity-50"
+          >
+            Next
+          </motion.button>
         </div>
       </motion.section>
     </div>
