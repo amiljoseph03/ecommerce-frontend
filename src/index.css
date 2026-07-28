@@ -19,6 +19,7 @@ body {
   min-width: 320px;
   min-height: 100vh;
   background: radial-gradient(circle at top, rgba(34, 211, 238, 0.16), transparent 30%), #020617;
+  scroll-behavior: smooth;
 }
 
 * {
@@ -27,4 +28,59 @@ body {
 
 #root {
   min-height: 100vh;
+}
+
+.home-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(40px);
+  opacity: 0.65;
+}
+
+.home-orb-one {
+  left: -5%;
+  top: -8%;
+  height: 12rem;
+  width: 12rem;
+  background: rgba(34, 211, 238, 0.2);
+}
+
+.home-orb-two {
+  right: -3%;
+  bottom: -10%;
+  height: 14rem;
+  width: 14rem;
+  background: rgba(129, 140, 248, 0.22);
+}
+
+.home-float {
+  animation: floatGentle 6s ease-in-out infinite;
+}
+
+.home-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.home-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent 0%, rgba(255, 255, 255, 0.16) 40%, transparent 80%);
+  transform: translateX(-120%);
+  transition: transform 0.8s ease;
+}
+
+.home-card:hover::before {
+  transform: translateX(120%);
+}
+
+@keyframes floatGentle {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
 }
