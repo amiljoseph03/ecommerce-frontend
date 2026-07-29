@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
+import Reveal from '../components/Reveal';
+import Hero from '../components/Hero';
 import { FiStar } from 'react-icons/fi';
 import { fetchProducts } from '../services/api';
 import { useCart } from '../context/CartContext';
@@ -17,6 +19,7 @@ const HomePage = () => {
   const [sort, setSort] = useState('newest');
   const [maxPrice, setMaxPrice] = useState(500);
   const [totalPages, setTotalPages] = useState(1);
+  const [activeSlide, setActiveSlide] = useState(0);
   const { addToCart } = useCart();
 
   const productCardVariants = {
@@ -54,11 +57,39 @@ const HomePage = () => {
     () => products.filter((product) => product.price <= maxPrice),
     [products, maxPrice],
   );
-  const featured = useMemo(() => filteredProducts[0], [filteredProducts]);
+
+  const featuredSlides = useMemo(() => {
+    if (!filteredProducts.length) {
+      return [];
+    }
+
+    return filteredProducts.slice(0, 3).map((product, index) => ({
+      title: product.title,
+      category: product.category,
+      price: product.price,
+      image: product.image,
+      accent: index === 0 ? 'from-cyan-400/20 to-slate-900' : index === 1 ? 'from-fuchsia-500/20 to-slate-900' : 'from-emerald-500/20 to-slate-900',
+    }));
+  }, [filteredProducts]);
+
+  useEffect(() => {
+    if (featuredSlides.length <= 1) {
+      return undefined;
+    }
+
+    const interval = window.setInterval(() => {
+      setActiveSlide((current) => (current + 1) % featuredSlides.length);
+    }, 4000);
+
+    return () => window.clearInterval(interval);
+  }, [featuredSlides.length]);
+
+  const activeFeatured = featuredSlides[activeSlide];
 
   return (
     <div className="space-y-8">
-      <motion.section
+      <Hero />
+      <Reveal
         initial={{ opacity: 0, y: 24 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.55, ease: 'easeOut' }}
@@ -140,31 +171,49 @@ const HomePage = () => {
             whileHover={{ y: -6, scale: 1.02, rotate: -1 }}
             className="home-float rounded-[1.5rem] border border-white/10 bg-slate-900/60 p-5"
           >
-            {featured ? (
-              <>
-                <img
-                  src={featured.image}
-                  alt={featured.title}
-                  className="h-64 w-full rounded-2xl object-cover"
-                />
-                <div className="mt-4 flex items-center justify-between">
+            {activeFeatured ? (
+              <div className="space-y-4">
+                <motion.div
+                  key={activeFeatured.title}
+                  initial={{ opacity: 0, x: 18 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ duration: 0.35 }}
+                  className={`rounded-2xl border border-white/10 bg-gradient-to-br ${activeFeatured.accent} p-3`}
+                >
+                  <img
+                    src={activeFeatured.image}
+                    alt={activeFeatured.title}
+                    className="h-64 w-full rounded-2xl object-cover"
+                  />
+                </motion.div>
+                <div className="flex items-center justify-between">
                   <div>
-                    <h2 className="text-xl font-semibold">{featured.title}</h2>
+                    <h2 className="text-xl font-semibold">{activeFeatured.title}</h2>
                     <p className="text-sm text-slate-400">
-                      {featured.category}
+                      {activeFeatured.category}
                     </p>
                   </div>
                   <div className="rounded-full bg-emerald-400/10 px-3 py-1 text-sm text-emerald-300">
-                    ${featured.price}
+                    ${activeFeatured.price}
                   </div>
                 </div>
-              </>
+                <div className="flex items-center justify-center gap-2">
+                  {featuredSlides.map((slide, index) => (
+                    <button
+                      key={slide.title}
+                      onClick={() => setActiveSlide(index)}
+                      className={`h-2 rounded-full transition-all ${index === activeSlide ? 'w-7 bg-cyan-300' : 'w-2 bg-slate-600'}`}
+                      aria-label={`Show slide ${index + 1}`}
+                    />
+                  ))}
+                </div>
+              </div>
             ) : null}
           </motion.div>
         </div>
-      </motion.section>
+      </Reveal>
 
-      <motion.section
+      <Reveal
         initial={{ opacity: 0, y: 18 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, delay: 0.15 }}
@@ -342,7 +391,7 @@ const HomePage = () => {
             Next
           </motion.button>
         </div>
-      </motion.section>
+      </Reveal>
     </div>
   );
 };
