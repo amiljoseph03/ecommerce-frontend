@@ -68,7 +68,12 @@ const HomePage = () => {
       category: product.category,
       price: product.price,
       image: product.image,
-      accent: index === 0 ? 'from-cyan-400/20 to-slate-900' : index === 1 ? 'from-fuchsia-500/20 to-slate-900' : 'from-emerald-500/20 to-slate-900',
+      accent:
+        index === 0
+          ? 'from-cyan-400/20 to-slate-900'
+          : index === 1
+            ? 'from-fuchsia-500/20 to-slate-900'
+            : 'from-emerald-500/20 to-slate-900',
     }));
   }, [filteredProducts]);
 
@@ -188,7 +193,9 @@ const HomePage = () => {
                 </motion.div>
                 <div className="flex items-center justify-between">
                   <div>
-                    <h2 className="text-xl font-semibold">{activeFeatured.title}</h2>
+                    <h2 className="text-xl font-semibold">
+                      {activeFeatured.title}
+                    </h2>
                     <p className="text-sm text-slate-400">
                       {activeFeatured.category}
                     </p>
