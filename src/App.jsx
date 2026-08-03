@@ -7,11 +7,13 @@ import ProductDetailsPage from './pages/ProductDetailsPage';
 import CartPage from './pages/CartPage';
 import DashboardPage from './pages/DashboardPage';
 import NotFoundPage from './pages/NotFoundPage';
+import CursorDust from './components/CursorDust';
 
 function App() {
   return (
     <CartProvider>
       <BrowserRouter>
+        <CursorDust />
         <MainLayout>
           <Routes>
             <Route path="/" element={<HomePage />} />
